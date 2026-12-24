@@ -1,21 +1,248 @@
 <!doctype html>
-<meta charset="utf-8">
-<title>esado95</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-  background:#FBF8F4;color:#2E2A26;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:32rem;padding:2rem}
-h1{font-size:1.5rem;font-weight:600;margin:0 0 .5rem}
-a{color:#C1613F}
-@media (prefers-color-scheme:dark){body{background:#17150F;color:#F0EAE0}a{color:#E0805C}}
-</style>
-<main>
-  <h1>esado95</h1>
-  <p>Проекты:</p>
-  <ul>
-    <li><a href="https://github.com/esado95/homelab">Homelab ESADO</a> — домашняя инфраструктура на Proxmox с Terraform и Ansible, единым входом и мониторингом.</li>
-    <li><a href="/fullbody/">Fullbody</a> — приложение для силовых тренировок.</li>
-    <li><a href="/root-camp/">Root Camp</a> — тренажёр для подготовки к экзамену TSSR.</li>
-  </ul>
-</main>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Проекты esado95. Домашняя инфраструктура Homelab ESADO, тренажёр Root Camp и приложение Fullbody.">
+  <meta property="og:title" content="Homelab ESADO · Портфолио">
+  <meta property="og:description" content="Домашняя инфраструктура на Proxmox с Terraform, Ansible, единым входом и мониторингом.">
+  <meta property="og:image" content="https://esado95.github.io/assets/homelab-cover.webp">
+  <title>Проекты esado95 · Homelab ESADO</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #edf4ff;
+      background: #080f1c;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.55; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid #8bc9ff; outline-offset: 4px; }
+
+    .layout {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 73px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 720;
+      letter-spacing: -.025em;
+    }
+
+    .profile {
+      color: #bfd0e6;
+      font-size: 14px;
+      font-weight: 580;
+      text-decoration: none;
+    }
+
+    .profile:hover { color: #fff; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 465px;
+      align-items: center;
+      padding: clamp(32px, 6vw, 72px);
+      overflow: hidden;
+      border: 1px solid #263d58;
+      border-radius: 25px;
+      background: #0c192a;
+    }
+
+    .cover {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 70% center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, #081526ef 0%, #081526c4 31%, #0815261a 63%, transparent 83%);
+    }
+
+    .hero-content { max-width: 410px; }
+
+    h1 {
+      margin: 0;
+      color: #f5f8ff;
+      font-size: clamp(52px, 7vw, 84px);
+      font-weight: 760;
+      line-height: .96;
+      letter-spacing: -.072em;
+    }
+
+    h1 span {
+      display: block;
+      color: #a6ccef;
+    }
+
+    .hero p {
+      max-width: 340px;
+      margin: 24px 0 0;
+      color: #d3deec;
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 15px;
+      border: 1px solid #6b87a4;
+      border-radius: 9px;
+      color: #e3eeff;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .action:hover { background-color: #153252; }
+    .primary { border-color: #b7dfff; color: #0a2136; background: #b7dfff; }
+    .primary:hover { color: #0a2136; background: #d4ecff; }
+
+    .projects { padding: 38px 0 56px; }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 680;
+      letter-spacing: -.03em;
+    }
+
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project {
+      display: block;
+      height: 100%;
+      min-height: 108px;
+      padding: 20px;
+      border: 1px solid #243952;
+      border-radius: 14px;
+      background: #0e1b2b;
+      text-decoration: none;
+    }
+
+    .project:hover { border-color: #5a85ad; background: #14253a; }
+
+    .project-name {
+      display: block;
+      font-size: 17px;
+      font-weight: 680;
+    }
+
+    .project-name::after {
+      content: " →";
+      color: #90b8df;
+    }
+
+    .project-info {
+      display: block;
+      margin-top: 6px;
+      color: #aebfd2;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .layout { width: calc(100% - 32px); }
+      .masthead { min-height: 58px; }
+
+      .hero {
+        display: block;
+        min-height: 0;
+        padding: 0;
+        border-radius: 19px;
+      }
+
+      .cover {
+        position: static;
+        display: block;
+        height: clamp(168px, 48vw, 300px);
+        object-position: right center;
+      }
+
+      .hero::after { display: none; }
+      .hero-content { max-width: none; padding: 20px 22px 24px; }
+      h1 { font-size: clamp(39px, 10.1vw, 59px); letter-spacing: -.062em; }
+      h1 span { display: inline; }
+      .hero p { margin-top: 13px; }
+      .actions { margin-top: 18px; }
+      .projects { padding: 28px 0 36px; }
+      .project-list { grid-template-columns: 1fr; gap: 10px; }
+      .project { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="layout masthead">
+    <span class="brand">esado95</span>
+    <a class="profile" href="https://github.com/esado95">Профиль GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="layout">
+    <section class="hero" aria-labelledby="homelab-title">
+      <img class="cover" src="assets/homelab-cover.webp" alt="" width="1600" height="731" fetchpriority="high">
+      <div class="hero-content">
+        <h1 id="homelab-title">Homelab <span>ESADO</span></h1>
+        <p>Домашняя инфраструктура на Proxmox с Terraform и Ansible, единым входом и мониторингом.</p>
+        <div class="actions">
+          <a class="action primary" href="https://github.com/esado95/homelab">Проект на GitHub</a>
+          <a class="action" href="https://github.com/esado95/homelab#architecture-actuelle">Схема</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" aria-labelledby="other-projects">
+      <h2 id="other-projects">Другие проекты</h2>
+      <ul class="project-list">
+        <li>
+          <a class="project" href="/root-camp/">
+            <span class="project-name">Root Camp</span>
+            <span class="project-info">Подготовка к TSSR, пробные экзамены и симулятор терминала.</span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="/fullbody/">
+            <span class="project-name">Fullbody</span>
+            <span class="project-info">Силовые программы и журнал тренировок с работой офлайн.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
