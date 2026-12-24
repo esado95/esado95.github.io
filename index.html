@@ -129,7 +129,72 @@
     .primary { border-color: #b7dfff; color: #0a2136; background: #b7dfff; }
     .primary:hover { color: #0a2136; background: #d4ecff; }
 
-    .projects { padding: 38px 0 56px; }
+    .technologies { padding-top: 30px; }
+
+    .technology-list {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+      padding: 14px;
+      border: 1px solid #243952;
+      border-radius: 14px;
+      background: #0e1b2b;
+      list-style: none;
+    }
+
+    .technology {
+      display: flex;
+      min-height: 72px;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 2px;
+      border-radius: 9px;
+      color: #d3deec;
+      font-size: 13px;
+      font-weight: 580;
+      line-height: 1.15;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .technology:hover { background: #18304a; }
+
+    .technology-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 10px;
+      background: #eaf1f8;
+    }
+
+    .technology img {
+      display: block;
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 970px) {
+      .technology-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 700px) {
+      .technologies { padding-top: 24px; }
+      .technology-list { gap: 6px; padding: 10px; }
+      .technology { min-height: 64px; font-size: 11px; }
+      .technology-mark { width: 36px; height: 36px; }
+      .technology img { width: 24px; height: 24px; }
+    }
+
+    @media (max-width: 365px) {
+      .technology-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .projects { padding: 30px 0 56px; }
 
     h2 {
       margin: 0 0 14px;
@@ -225,6 +290,92 @@
           <a class="action" href="https://github.com/esado95/homelab#architecture-actuelle">Схема</a>
         </div>
       </div>
+    </section>
+
+    <section class="technologies" aria-labelledby="technologies-title">
+      <h2 id="technologies-title">Технологии Homelab</h2>
+      <ul class="technology-list">
+        <li>
+          <a class="technology" href="https://www.proxmox.com/">
+            <span class="technology-mark">
+              <img src="assets/technologies/proxmox.svg" alt="" width="28" height="28">
+            </span>
+            <span>Proxmox VE</span>
+          </a>
+        </li>
+        <li>
+          <a class="technology" href="https://developer.hashicorp.com/terraform">
+            <span class="technology-mark">
+              <img src="assets/technologies/terraform.svg" alt="" width="28" height="28">
+            </span>
+            <span>Terraform</span>
+          </a>
+        </li>
+        <li>
+          <a class="technology" href="https://www.ansible.com/">
+            <span class="technology-mark">
+              <img src="assets/technologies/ansible.svg" alt="" width="28" height="28">
+            </span>
+            <span>Ansible</span>
+          </a>
+        </li>
+        <li>
+          <a class="technology" href="https://www.docker.com/">
+            <span class="technology-mark">
+              <img src="assets/technologies/docker.png" alt="" width="28" height="28">
+            </span>
+            <span>Docker</span>
+          </a>
+        </li>
+        <li>
+          <a class="technology" href="https://caddyserver.com/">
+            <span class="technology-mark">
+              <img src="assets/technologies/caddy.png" alt="" width="28" height="28">
+            </span>
+            <span>Caddy</span>
+          </a>
+        </li>
+        <li>
+          <a class="technology" href="https://www.keycloak.org/">
+            <span class="technology-mark">
+              <img src="assets/technologies/keycloak.svg" alt="" width="28" height="28">
+            </span>
+            <span>Keycloak</span>
+          </a>
+        </li>
+        <li>
+          <a class="technology" href="https://adguard.com/adguard-home/overview.html">
+            <span class="technology-mark">
+              <img src="assets/technologies/adguard-home.svg" alt="" width="28" height="28">
+            </span>
+            <span>AdGuard Home</span>
+          </a>
+        </li>
+        <li>
+          <a class="technology" href="https://jellyfin.org/">
+            <span class="technology-mark">
+              <img src="assets/technologies/jellyfin.svg" alt="" width="28" height="28">
+            </span>
+            <span>Jellyfin</span>
+          </a>
+        </li>
+        <li>
+          <a class="technology" href="https://prometheus.io/">
+            <span class="technology-mark">
+              <img src="assets/technologies/prometheus.svg" alt="" width="28" height="28">
+            </span>
+            <span>Prometheus</span>
+          </a>
+        </li>
+        <li>
+          <a class="technology" href="https://grafana.com/oss/grafana/">
+            <span class="technology-mark">
+              <img src="assets/technologies/grafana.svg" alt="" width="28" height="28">
+            </span>
+            <span>Grafana</span>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section class="projects" aria-labelledby="other-projects">
